@@ -7,7 +7,7 @@ const en = {
       "koya is an open-source, self-hosted headless CMS optimized for personal use. Models are typed code, the server is one Docker image, and your data is one volume.",
   },
   skip: "Skip to content",
-  nav: { start: "Quick start", docs: "Docs", other: "日本語", otherLabel: "日本語で読む" },
+  nav: { start: "Quick start", other: "日本語", otherLabel: "日本語で読む" },
   hero: {
     title: ["Your content,", "under your own roof."],
     lead: "koya is a small, open-source, self-hosted headless CMS optimized for personal use.\nEdit your content in the admin UI and define your models in code.",
@@ -67,7 +67,7 @@ const en = {
     copyFailed: "Select and copy it",
   },
   footer: {
-    links: { docs: "Docs", github: "GitHub", releases: "Releases" },
+    links: { github: "GitHub", releases: "Releases" },
   },
 };
 
@@ -80,10 +80,11 @@ const ja: Content = {
       "koyaは、個人利用に特化した、オープンソースでセルフホスト型のヘッドレスCMSです。モデルは型付きのコードで書き、サーバーはDockerイメージひとつ、データはボリュームひとつにまとまります。",
   },
   skip: "本文へ移動",
-  nav: { start: "はじめかた", docs: "ドキュメント", other: "English", otherLabel: "Read in English" },
+  nav: { start: "はじめかた", other: "English", otherLabel: "Read in English" },
   hero: {
     title: ["コンテンツは、", "自分の小屋に。"],
-    lead: "koyaは、個人利用に特化した、オープンソースでセルフホスト型の小さなヘッドレスCMSです。\nコンテンツは管理画面で編集し、モデルはコードで定義します。",
+    // \u200b marks where a line may break: browsers do not agree on phrases in Japanese.
+    lead: "koyaは、個人利用に\u200b特化した、オープンソースで\u200bセルフホスト型の\u200b小さな\u200bヘッドレスCMSです。\nコンテンツは\u200b管理画面で\u200b編集し、モデルは\u200bコードで\u200b定義します。",
     start: "はじめる",
     github: "GitHubで見る",
     alt: "koyaの管理画面。旅日誌の記事11件が、公開状態、タイトル、スラッグ、カバー写真、抜粋とともに並んでいる",
@@ -139,7 +140,7 @@ const ja: Content = {
     copyFailed: "選択してコピーしてください",
   },
   footer: {
-    links: { docs: "ドキュメント", github: "GitHub", releases: "リリース" },
+    links: { github: "GitHub", releases: "リリース" },
   },
 };
 

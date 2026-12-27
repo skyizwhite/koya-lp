@@ -45,7 +45,7 @@ export function Code({
       </figcaption>
       <pre
         tabIndex={0}
-        className="overflow-x-auto p-4 font-mono text-[0.8125rem] leading-[1.75] -outline-offset-2 sm:p-5"
+        className="overflow-x-auto p-4 font-mono text-xs leading-[1.75] md:text-[0.8125rem] -outline-offset-2 sm:p-5"
       >
         <code>{highlight(source)}</code>
       </pre>

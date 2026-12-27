@@ -39,7 +39,7 @@ body {
   line-break: strict;
 }
 
-:lang(ja) :is(h1, h2, h3) {
+:lang(ja) :is(h1, h2, h3, .lead, .prose-s) {
   word-break: auto-phrase;
 }
 
@@ -90,11 +90,5 @@ body {
     .under-roof {
       margin-top: calc(var(--gable) * -0.52);
     }
-  }
-}
-
-@media (min-width: 640px) {
-  :lang(ja) .lead {
-    word-break: auto-phrase;
   }
 }

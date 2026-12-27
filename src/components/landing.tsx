@@ -1,36 +1,44 @@
-import Image, { type StaticImageData } from "next/image";
+import { getImageProps } from "next/image";
 import { content, type Locale } from "@/content";
 import { Code } from "./code";
 import { CopyButton } from "./copy-button";
-import { screenshots } from "./screenshots";
+import { screenshots, type Screen } from "./screenshots";
 import * as snippets from "./snippets";
 
 const REPO = "https://github.com/skyizwhite/koya";
-const DOCS = `${REPO}#documentation`;
 
 function Shot({
-  src,
+  src: { wide, phone },
   alt,
   sizes,
   eager,
   className = "",
 }: {
-  src: StaticImageData;
+  src: Screen;
   alt: string;
   sizes: string;
   eager?: boolean;
   className?: string;
 }) {
+  const common = { alt, quality: 90, loading: eager ? "eager" : "lazy", fetchPriority: eager ? "high" : undefined } as const;
+  const { props } = getImageProps({ ...common, src: wide, sizes });
+  const onPhone = phone && getImageProps({ ...common, src: phone, sizes: "94vw" }).props;
   return (
-    <Image
-      src={src}
-      alt={alt}
-      sizes={sizes}
-      quality={90}
-      loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : undefined}
-      className={`shot h-auto w-full ${className}`}
-    />
+    <picture className="contents">
+      {onPhone && (
+        <source
+          media="(width < 40rem)"
+          srcSet={onPhone.srcSet}
+          sizes={onPhone.sizes}
+          width={phone.width}
+          height={phone.height}
+          // Not a grid item of the grid the picture's own box is left out of.
+          className="hidden"
+        />
+      )}
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- the props are next/image's, alt included */}
+      <img {...props} className={`shot h-auto w-full ${className}`} />
+    </picture>
   );
 }
 
@@ -82,10 +90,7 @@ export function Landing({ locale }: { locale: Locale }) {
             <a href="#start" className="hidden py-3 underline-offset-4 hover:underline sm:block">
               {t.nav.start}
             </a>
-            <a href={DOCS} className="hidden py-3 underline-offset-4 hover:underline sm:block">
-              {t.nav.docs}
-            </a>
-            <a href={REPO} className="py-3 underline-offset-4 hover:underline">
+            <a href={REPO} className="hidden py-3 underline-offset-4 hover:underline sm:block">
               GitHub
             </a>
             <a
@@ -110,7 +115,7 @@ export function Landing({ locale }: { locale: Locale }) {
               </span>
             ))}
           </h1>
-          <p className="lead mx-auto mt-6 max-w-[50rem] whitespace-pre-line">{t.hero.lead}</p>
+          <p className="lead mx-auto mt-6 max-w-[50rem] break-keep! whitespace-pre-line">{t.hero.lead}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href="#start" className="btn bg-accent text-white hover:bg-accent-deep">
               {t.hero.start}
@@ -120,7 +125,7 @@ export function Landing({ locale }: { locale: Locale }) {
             </a>
           </div>
           <div className="mx-auto mt-12 max-w-[1080px] sm:mt-16">
-            <Shot src={shots.list} alt={t.hero.alt} sizes="(min-width: 1144px) 1080px, (min-width: 640px) 94vw, 180vw" eager className="max-sm:aspect-[5/6] max-sm:object-cover max-sm:object-[39%_0] shadow-[0_30px_60px_-30px_rgb(75_40_15/0.35)]" />
+            <Shot src={shots.list} alt={t.hero.alt} sizes="(min-width: 1144px) 1080px, (min-width: 640px) 94vw" eager className="shadow-[0_30px_60px_-30px_rgb(75_40_15/0.35)]" />
           </div>
         </section>
 
@@ -130,23 +135,23 @@ export function Landing({ locale }: { locale: Locale }) {
             <p className="lead mt-5">{t.writing.lead}</p>
           </div>
           <div className="relative mt-10 sm:pr-[12%] sm:pb-14">
-            <Shot src={shots.editor} alt={t.writing.editorAlt} sizes="(min-width: 1200px) 1000px, (min-width: 640px) 88vw, 150vw" className="max-sm:aspect-square max-sm:object-cover max-sm:object-[50%_0]" />
+            <Shot src={shots.editor} alt={t.writing.editorAlt} sizes="(min-width: 1200px) 1000px, (min-width: 640px) 88vw" />
             <Shot
               src={shots.mobile}
               alt={t.writing.mobileAlt}
-              sizes="(min-width: 1200px) 250px, (min-width: 640px) 22vw, 60vw"
-              className="mx-auto mt-6 max-w-[15rem] rounded-2xl shadow-[0_24px_50px_-20px_rgb(75_40_15/0.45)] sm:absolute sm:right-0 sm:bottom-0 sm:mt-0 sm:w-[22%] sm:max-w-none"
+              sizes="(min-width: 1200px) 250px, 22vw"
+              className="absolute right-0 bottom-0 max-w-[22%] rounded-2xl shadow-[0_24px_50px_-20px_rgb(75_40_15/0.45)] max-sm:hidden"
             />
           </div>
           <div className="mt-16 grid gap-x-6 gap-y-14 md:grid-cols-2">
-            <div>
-              <Shot src={shots.history} alt={t.writing.historyAlt} sizes="(min-width: 1200px) 556px, (min-width: 768px) 46vw, 94vw" />
-              <h3 className="h3 mt-6">{t.writing.historyTitle}</h3>
+            <div className="max-sm:flex max-sm:flex-col">
+              <Shot src={shots.history} alt={t.writing.historyAlt} sizes="(min-width: 1200px) 556px, (min-width: 768px) 46vw, 94vw" className="max-sm:order-last max-sm:mt-6" />
+              <h3 className="h3 sm:mt-6">{t.writing.historyTitle}</h3>
               <p className="prose-s mt-2">{t.writing.historyBody}</p>
             </div>
-            <div>
-              <Shot src={shots.media} alt={t.writing.mediaAlt} sizes="(min-width: 1200px) 556px, (min-width: 768px) 46vw, 94vw" />
-              <h3 className="h3 mt-6">{t.writing.mediaTitle}</h3>
+            <div className="max-sm:flex max-sm:flex-col">
+              <Shot src={shots.media} alt={t.writing.mediaAlt} sizes="(min-width: 1200px) 556px, (min-width: 768px) 46vw, 94vw" className="max-sm:order-last max-sm:mt-6" />
+              <h3 className="h3 sm:mt-6">{t.writing.mediaTitle}</h3>
               <p className="prose-s mt-2">{t.writing.mediaBody}</p>
             </div>
           </div>
@@ -166,18 +171,18 @@ export function Landing({ locale }: { locale: Locale }) {
             <p className="lead">{t.spaces.lead}</p>
           </div>
           <div className="mt-10">
-            <Shot src={shots.spaces} alt={t.spaces.alt} sizes="(min-width: 1200px) 1136px, (min-width: 640px) 94vw, 250vw" className="max-sm:aspect-[16/9] max-sm:object-cover max-sm:object-left" />
+            <Shot src={shots.spaces} alt={t.spaces.alt} sizes="(min-width: 1200px) 1136px, (min-width: 640px) 94vw" />
           </div>
         </section>
 
         <section className="wrap mt-28 sm:mt-40">
-          <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[5fr_4fr] lg:grid-rows-[auto_1fr] lg:gap-y-10">
-            <div className="max-lg:mb-4 max-lg:max-w-[40rem] lg:col-start-2">
+          <div className="grid gap-x-10 gap-y-6 min-[1100px]:grid-cols-[38rem_1fr] min-[1100px]:grid-rows-[auto_1fr] min-[1100px]:gap-y-10">
+            <div className="mb-4 max-w-[40rem] min-[1100px]:col-start-2 min-[1100px]:mb-0">
               <h2 className="h2">{t.models.title}</h2>
               <p className="lead mt-5">{t.models.lead}</p>
             </div>
-            <Code title="koya.config.ts" source={snippets.config} className="lg:col-start-1 lg:row-span-2 lg:row-start-1" />
-            <Shot src={shots.form} alt={t.models.formAlt} sizes="(min-width: 1200px) 487px, (min-width: 1024px) 41vw, 94vw" className="lg:col-start-2 lg:self-end" />
+            <Code title="koya.config.ts" source={snippets.config} className="min-[1100px]:col-start-1 min-[1100px]:row-span-2 min-[1100px]:row-start-1" />
+            <Shot src={shots.form} alt={t.models.formAlt} sizes="(min-width: 1100px) 488px, 94vw" className="object-cover object-top sm:max-[1100px]:aspect-video min-[1100px]:col-start-2 min-[1100px]:self-end" />
           </div>
         </section>
 
@@ -219,8 +224,8 @@ export function Landing({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ol>
-          <p className="mt-10">
-            <a href={`${REPO}#quick-start`} className="font-bold text-accent underline underline-offset-4 hover:text-accent-deep">
+          <p className="mt-7">
+            <a href={`${REPO}#quick-start`} className="inline-block py-3 font-bold text-accent underline underline-offset-4 hover:text-accent-deep">
               {t.start.more}
             </a>
           </p>
@@ -235,7 +240,6 @@ export function Landing({ locale }: { locale: Locale }) {
           </p>
           <ul className="flex flex-wrap gap-x-7">
             {[
-              [t.footer.links.docs, DOCS],
               [t.footer.links.github, REPO],
               [t.footer.links.releases, `${REPO}/releases`],
             ].map(([label, href]) => (

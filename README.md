@@ -19,7 +19,7 @@ npm run dev
 - `src/content.ts`: all copy, in both languages
 - `src/components/landing.tsx`: the page
 - `src/components/snippets.ts`: the code shown on the page
-- `src/assets/en/`, `src/assets/ja/`: screenshots of koya 1.4.0's admin UI in each language, taken at 2x (the phone at 3x)
+- `src/assets/en/`, `src/assets/ja/`: screenshots of koya 1.4.0's admin UI in each language, taken at 2x. Those in `phone/` are the same screens in a 390px window, at 3x, and take their place on a narrow screen
 - `src/components/screenshots.ts`: which screenshots each language shows
 - `public/og-en.png`, `public/og-ja.png`: the social images, 1200x630 captures of each hero without its screenshot
 
