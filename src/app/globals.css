@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base: #fbfaf7;
+  --color-fg: #1f1d1a;
+  --color-muted: #6b665e;
+  --color-line: #e6e1d8;
+  --color-accent: #b5541c;
+  --color-accent-deep: #96430f;
+  --color-night: #241d18;
+  --color-night-line: #43372e;
+  --color-night-muted: #b9aa9c;
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --gable: clamp(110px, 27vw, 420px);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-base);
+  color: var(--color-fg);
+}
+
+:lang(ja) {
+  line-break: strict;
+}
+
+:lang(ja) :is(h1, h2, h3) {
+  word-break: auto-phrase;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  .h2 {
+    @apply text-[1.875rem] leading-[1.2] font-bold tracking-[-0.02em] text-balance sm:text-[2.5rem];
+  }
+  .h3 {
+    @apply text-lg font-bold;
+  }
+  .lead {
+    @apply text-lg leading-relaxed text-pretty text-muted;
+  }
+  .prose-s {
+    @apply leading-relaxed text-pretty text-muted;
+  }
+  :lang(ja) .h2 {
+    @apply leading-[1.4] tracking-normal sm:text-[2.25rem];
+  }
+  :lang(ja) .lead,
+  :lang(ja) .prose-s {
+    @apply leading-[1.9];
+  }
+  .shot {
+    @apply overflow-hidden rounded-lg border border-line bg-base;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md px-5 font-bold transition-colors;
+  }
+  /* The hero's text rises into the gable only where the roof is wide enough to hold it. */
+  .under-roof {
+    margin-top: calc(var(--gable) * -0.12);
+  }
+  @media (min-width: 1024px) {
+    .under-roof {
+      margin-top: calc(var(--gable) * -0.52);
+    }
+  }
+}
+
+@media (min-width: 640px) {
+  :lang(ja) .lead {
+    word-break: auto-phrase;
+  }
+}

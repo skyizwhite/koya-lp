@@ -1,0 +1,28 @@
+# koya-lp
+
+The landing page of [koya](https://github.com/skyizwhite/koya), a small self-hosted headless CMS. English is at `/` and Japanese at `/ja`.
+
+## Development
+
+Node comes from [mise](https://mise.jdx.dev/) (`mise.toml`).
+
+```sh
+mise install
+npm install
+npm run dev
+```
+
+`npm run build` makes the static pages and `npm run start` serves them. Set `NEXT_PUBLIC_SITE_URL` to the public URL when building: canonical links and the social image use it.
+
+## Where things are
+
+- `src/content.ts`: all copy, in both languages
+- `src/components/landing.tsx`: the page
+- `src/components/snippets.ts`: the code shown on the page
+- `src/assets/en/`, `src/assets/ja/`: screenshots of koya 1.4.0's admin UI in each language, taken at 2x (the phone at 3x)
+- `src/components/screenshots.ts`: which screenshots each language shows
+- `public/og-en.png`, `public/og-ja.png`: the social images, 1200x630 captures of each hero without its screenshot
+
+## Photographs
+
+The journal in the screenshots is fictional. Its photographs are from Unsplash, by Aleksi Tappura, Ales Krivec, Alexander Shustov, Andrea Boldizsar, Angelina Odemchuk, Carli Jean, Christopher Sardegna, Elaine Li, Emanuele Pinna, Jonas Lavoie-Levesque, Linh Nguyen, Nicola Perantoni, Paul Jarvis, Stephy Pariande and Tony Naccarato.
