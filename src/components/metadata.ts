@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { content, type Locale } from "@/content";
 
 export function landingMetadata(locale: Locale): Metadata {
-  const { title, description } = content[locale].meta;
+  const { meta, hero } = content[locale];
+  const { title } = meta;
+  // The hero's lead on one line, without its line break hints.
+  const description = hero.lead.replaceAll("\u200b", "").replace("\n", locale === "en" ? " " : "");
   const url = locale === "en" ? "/" : "/ja";
   const images = [{ url: `/og-${locale}.png`, width: 1200, height: 630, alt: "" }];
   return {

@@ -1,11 +1,7 @@
 export type Locale = "en" | "ja";
 
 const en = {
-  meta: {
-    title: "koya | A small headless CMS you host yourself",
-    description:
-      "koya is an open-source, self-hosted headless CMS optimized for personal use. Models are typed code, the server is one Docker image, and your data is one volume.",
-  },
+  meta: { title: "koya | A small headless CMS you host yourself" },
   skip: "Skip to content",
   nav: { start: "Quick start", other: "日本語", otherLabel: "日本語で読む" },
   hero: {
@@ -74,11 +70,7 @@ const en = {
 export type Content = typeof en;
 
 const ja: Content = {
-  meta: {
-    title: "koya | 自分で動かす、小さなヘッドレスCMS",
-    description:
-      "koyaは、個人利用に特化した、オープンソースでセルフホスト型のヘッドレスCMSです。モデルは型付きのコードで書き、サーバーはDockerイメージひとつ、データはボリュームひとつにまとまります。",
-  },
+  meta: { title: "koya | 自分で動かす、小さなヘッドレスCMS" },
   skip: "本文へ移動",
   nav: { start: "はじめかた", other: "English", otherLabel: "Read in English" },
   hero: {
