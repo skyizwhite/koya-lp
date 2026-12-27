@@ -1,7 +1,8 @@
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 import { content, type Locale } from "@/content";
 import { Code } from "./code";
 import { CopyButton } from "./copy-button";
+import lisp from "@/assets/lisp.svg";
 import { screenshots, type Screen } from "./screenshots";
 import * as snippets from "./snippets";
 
@@ -233,7 +234,7 @@ export function Landing({ locale }: { locale: Locale }) {
       </main>
 
       <footer className="bg-accent text-white">
-        <div className="wrap flex flex-col gap-4 py-12 sm:flex-row sm:items-center sm:justify-between">
+        <div className="wrap grid grid-cols-[1fr_auto] items-center gap-4 py-12 sm:gap-x-10 sm:grid-cols-[1fr_auto_auto]">
           <p className="flex items-center gap-2.5 text-xl font-bold">
             <Mark />
             koya
@@ -250,6 +251,9 @@ export function Landing({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
+          <a href="https://common-lisp.net/" className="max-sm:col-start-2 max-sm:row-span-2 max-sm:row-start-1">
+            <Image src={lisp} alt="Common Lisp" className="h-24 w-auto" />
+          </a>
         </div>
       </footer>
     </>

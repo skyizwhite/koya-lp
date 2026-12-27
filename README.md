@@ -26,3 +26,7 @@ npm run dev
 ## Photographs
 
 The journal in the screenshots is fictional. Its photographs are from Unsplash, by Aleksi Tappura, Ales Krivec, Alexander Shustov, Andrea Boldizsar, Angelina Odemchuk, Carli Jean, Christopher Sardegna, Elaine Li, Emanuele Pinna, Jonas Lavoie-Levesque, Linh Nguyen, Nicola Perantoni, Paul Jarvis, Stephy Pariande and Tony Naccarato.
+
+## Lisp logo
+
+`src/assets/lisp.svg` is Conrad Barski's [public domain Lisp logo](http://www.lisperati.com/logo.html), cropped to the drawing and with its text turned into outlines (Libre Franklin in place of Franklin Gothic).
