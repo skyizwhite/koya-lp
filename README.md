@@ -12,7 +12,9 @@ npm install
 npm run dev
 ```
 
-`npm run build` makes the static pages and `npm run start` serves them. Set `NEXT_PUBLIC_SITE_URL` to the public URL when building: canonical links and the social image use it.
+`npm run build` makes the static pages and `npm run start` serves them. Canonical links and the social image point to https://koya.skyizwhite.dev; set `NEXT_PUBLIC_SITE_URL` when building for another URL.
+
+Coolify deploys it with Nixpacks, which takes the Node version from `engines` in `package.json`. Keep that and `mise.toml` the same, and on a version [Nixpacks has](https://nixpacks.com/docs/providers/node): it falls back to Node 18 without an error for the ones it does not.
 
 ## Where things are
 

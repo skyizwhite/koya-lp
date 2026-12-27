@@ -6,7 +6,7 @@ export function landingMetadata(locale: Locale): Metadata {
   const url = locale === "en" ? "/" : "/ja";
   const images = [{ url: `/og-${locale}.png`, width: 1200, height: 630, alt: "" }];
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://koya.skyizwhite.dev"),
     title,
     description,
     alternates: { canonical: url, languages: { en: "/", ja: "/ja", "x-default": "/" } },
